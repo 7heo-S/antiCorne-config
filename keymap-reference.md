@@ -29,7 +29,7 @@ Space and Backspace carry no layer. Backspace is on the left thumb and Space on 
 - **U** (left) + **T** (right) → toggles **Caps Word** (auto-releases at the next word break).
 - **I** (left) + **R** (right) → a bare **Alt** (the home-row Alts only act combined with another key).
 - **A** (left) + **N** (right) → a bare **Super** (same for the home-row Guis).
-- **E** + **S** (both home-row Ctrls), **held** → the **IME** layer (see Layer 6): then tap the **left** inner thumb (Bspc) for Japanese IME **off** or the **right** one (Space) for IME **on**, in your own time.
+- **E** + **S** (both home-row Ctrls), **held** → the **IME** layer (see Layer 6): then tap the **left** inner thumb (Bspc) for Japanese IME **off** or the **right** one (Space) for IME **on**, or the left middle thumb (Tab) for Katakana/Hiragana, in your own time.
 
 ---
 
@@ -140,13 +140,13 @@ The `é`-position circumflex key deliberately shares its physical spot with the 
 
 ## Layer 6 — IME
 
-Held with **E + S** together (both home-row Ctrls, a combo). Only two keys do anything:
+Held with **E + S** together (both home-row Ctrls, a combo). Only three keys do anything:
 
-Thumbs: — · — · **Muhenkan** (IME off, Latin) — **Henkan** (IME on, Japanese) · — · —
+Thumbs: — · **Kana** (Katakana/Hiragana) · **Muhenkan** (IME off, Latin) — **Henkan** (IME on, Japanese) · — · —
 
 Left for Latin and right for Japanese, like the 英数 / かな keys either side of a Mac JIS space bar (on the base layer these are Backspace and Space).
 
-Both are bound in Mozc. They're separate on/off keys rather than a toggle, so you always know which state you'll land in. Every other key is unused, so a stray press does nothing, and the Ctrls themselves aren't sent. The left screen shows "IME" while the layer is held.
+All three are bound in Mozc. They're separate on/off keys rather than a toggle, so you always know which state you'll land in. Every other key is unused, so a stray press does nothing, and the Ctrls themselves aren't sent. The left screen shows "IME" while the layer is held.
 
 ---
 
