@@ -14,7 +14,7 @@ Corne Choc Pro, 7 layers. Generated from `config/corne_choc_pro.keymap`.
 
 ## Layer access (held from the default layer)
 
-Space and Backspace carry no layer.
+Space and Backspace carry no layer. Backspace is on the left thumb and Space on the right, so each layer's thumb leaves the key it needs free on the other hand: Space while holding Symbol or Greek (left), Backspace while holding Nav (right).
 
 | Key | Layer |
 |---|---|
@@ -29,7 +29,7 @@ Space and Backspace carry no layer.
 - **U** (left) + **T** (right) → toggles **Caps Word** (auto-releases at the next word break).
 - **I** (left) + **R** (right) → a bare **Alt** (the home-row Alts only act combined with another key).
 - **A** (left) + **N** (right) → a bare **Super** (same for the home-row Guis).
-- **E** + **S** (both home-row Ctrls), **held** → the **IME** layer (see Layer 6): then tap **Space** for Japanese IME **off** or **Bspc** for IME **on**, in your own time.
+- **E** + **S** (both home-row Ctrls), **held** → the **IME** layer (see Layer 6): then tap the **left** inner thumb (Bspc) for Japanese IME **off** or the **right** one (Space) for IME **on**, in your own time.
 
 ---
 
@@ -41,7 +41,7 @@ Space and Backspace carry no layer.
 | **/**<br>⌥`&#124;` ⇧`\` | **A**<br>⌘ · ⌥`æ` | **I**<br>⌥ | **E**<br>⌃ | **U**<br>⇧ | **,**<br>⇧`;` | | | **P** | **T**<br>⇧ | **S**<br>⌃ | **R**<br>⌥ | **N**<br>⌘ | **?**<br>⇧`!` |
 | **-**<br>⌥`~` ⇧`_` | **K** | **Y** | **è** | **.**<br>⇧`:` | **W** | | | **G** | **ç**<br>(⌥`C`) | **M** | **H** | **V** | **Z** |
 
-Thumbs: **Esc**→GREEK · **Tab**→SYMBOL · **Space** — **Bspc** · **Enter**→NAV · **Del**→ACCENT (Tab + Enter held → FUNCTION)
+Thumbs: **Esc**→GREEK · **Tab**→SYMBOL · **Bspc** — **Space** · **Enter**→NAV · **Del**→ACCENT (Tab + Enter held → FUNCTION)
 
 `A`/`I`/`E`/`U` (left) and `T`/`S`/`R`/`N` (right) are home-row mods, mirrored on both hands (Gui/Alt/Ctrl/Shift from pinky to index): hold for the modifier shown, tap for the letter. The Gui and Alt ones (`A`/`I`/`R`/`N`, and the same keys on the other layers) only ever act combined with another key: held alone and released, they do nothing, and the OS never sees a lone Super/Alt (no overview or menu bar by accident). For a bare Alt or Super, use the combos above. The Gui/Alt/Ctrl home-row mods are plain letters when pressed within 150 ms of another key, so fast typing never triggers them; pause briefly before starting a shortcut mid-word. Shift (`U`/`T`) is exempt, so a capital works right after Space or Backspace. Mods work across hands only, so for `⌥ A`/`⌥ O` (æ/œ) hold the right-hand Alt (`R`).
 
@@ -55,7 +55,7 @@ Thumbs: **Esc**→GREEK · **Tab**→SYMBOL · **Space** — **Bspc** · **Enter
 | **/**<br>⌥`&#124;` ⇧`\` | **√**<br>⌘ | **+**<br>⌥ · ⇧`±` | **=**<br>⌃ · ⌥`≈` ⇧`≠` | **\***<br>⇧ · ⌥`×` ⇧`†` | **(** | | | **)** | **4**<br>⇧ | **5**<br>⌃ | **6**<br>⌥ | **0**<br>⌘ · ⌥`°` | — |
 | — | **@** | **<**<br>⌥`⟨` ⇧`«` | **-**<br>⌥`~` ⇧`_` | **>**<br>⌥`⟩` ⇧`»` | **{** | | | **}** | **1** | **2** | **3** | **.** | **,** |
 
-Thumbs: **Esc** · — · **Space** — **Bspc** · **Enter**→NAV (held too → FUNCTION) · **Del**
+Thumbs: **Esc** · — · **Bspc** — **Space** · **Enter**→NAV (held too → FUNCTION) · **Del**
 
 `√`/`+`/`=`/`*` (left) and `4`/`5`/`6`/`0` (right) are home-row mods, same as `A`/`I`/`E`/`U` and `T`/`S`/`R`/`N` on the default layer. For `⌥ $` (€) hold Alt on `6`, for `⌥ 0` (°) hold Alt on `+`. `^` sits on the `é` key's physical position — deliberately, to match the Accent layer's circumflex key at the same spot (see Layer 5).
 
@@ -69,7 +69,7 @@ Thumbs: **Esc** · — · **Space** — **Bspc** · **Enter**→NAV (held too �
 | — | **α** alpha | **ι** iota<br>⌥ | **ε**<br>⌥`ϵ` | **υ** upsilon<br>⇧ | — | | | **π**<br>⌥`ϖ` | **τ** tau<br>⇧ | **σ**<br>⌥`ς` | **ρ**<br>⌥`ϱ`<br>(⌥ hold) | **ν** nu | — |
 | **ψ** psi | **κ**<br>⌥`ϰ` | — | — | — | **ω** omega | | | **γ** gamma | **χ** chi | **μ** mu | **η** eta | — | **ζ** zeta |
 
-Thumbs: — · **Tab** · **Space** — **Bspc** · **Enter** · **Del**
+Thumbs: — · **Tab** · **Bspc** — **Space** · **Enter** · **Del**
 
 `I` and `R` are Alt home-row mods here (mirroring the default layer's Alt placement), so you can hold one and tap θ/φ/ε/κ/π/ρ/σ on the other hand for their variant forms (vartheta/varphi/varepsilon/varkappa/varpi/varrho/varsigma). `U`/`T` still hold Shift, same physical keys as the default layer.
 
@@ -83,7 +83,7 @@ Thumbs: — · **Tab** · **Space** — **Bspc** · **Enter** · **Del**
 | — | **Gui** | **Alt** | **Ctrl** | **Shift** | **Cut**<br>(⌃X) | | | **Home** | **←** | **↓** | **→** | **End** | — |
 | — | — | **⏮** prev track | **⏯** play/pause | **⏭** next track | **Copy**<br>(⌃C) | | | — | **Undo**<br>(⌃Z) | — | **Redo**<br>(⌃Y) | — | — |
 
-Thumbs: **Esc** · **Tab**→SYMBOL (held too → FUNCTION) · **Space** — **Bspc** · — · **Del**
+Thumbs: **Esc** · **Tab**→SYMBOL (held too → FUNCTION) · **Bspc** — **Space** · — · **Del**
 
 Gui/Alt/Ctrl/Shift are plain modifier keys, to hold with the arrows (one-handed navigation: left hand on the mods, right thumb on Enter). Alt is masked like the home-row Alts (alone, it does nothing); Gui is a bare Super, usable alone. The Japanese IME keys are combos now (see Layer access).
 
@@ -99,7 +99,7 @@ Undo/redo/cut/copy/paste are literal `Ctrl+Z/Y/X/C/V` shortcuts, not HID consume
 | — | **Gui** | **Alt** | **Ctrl** | **Shift** | — | | | — | **F4** | **F5** | **F6** | **F11** | — |
 | **RGB toggle** | **RGB dimmer** | **RGB brighter** | **RGB white** | **RGB purple** | — | | | — | **F1** | **F2** | **F3** | **F10** | — |
 
-Thumbs: **Esc** · — · **Space** — **Bspc** · — · **Del**
+Thumbs: **Esc** · — · **Bspc** — **Space** · — · **Del**
 
 Reached by holding **Tab** (SYMBOL) and **Enter** (NAVIGATION) together.
 
@@ -120,7 +120,7 @@ Held with **Del** (right thumb). Two different kinds of key on this layer:
 | — | **â**<br>⌥`ä` | **î**<br>⌥`ï`<br>⌥ | **ê**<br>⌥`ë` | **û**<br>⌥`ü`<br>⇧ | **´** | | | — | **Shift** | **ŝ** | **Alt** | — | — |
 | **¯**<br>⇧`~` | — | **ŷ**<br>⌥`ÿ` | — | **˙**<br>⇧`¨` | **ŵ**<br>⌥`ẅ` | | | **ĝ** | **¸**<br>⌥`ĉ` | — | **ĥ**<br>⌥`ḧ` | — | **ẑ** |
 
-Thumbs: **Esc** · **Tab** · **Space** — **Bspc** · **Enter** · —
+Thumbs: **Esc** · **Tab** · **Bspc** — **Space** · **Enter** · —
 
 Shift and Alt sit at the same spots as on the default layer: `U`/`I` are home-row mods (hold for Shift/Alt, tap for û/î), `T`/`R` are plain Shift/Alt keys. Hold Shift for the uppercase letters and the Shift-tap marks below, Alt for the `⌥` forms.
 
@@ -143,6 +143,8 @@ The `é`-position circumflex key deliberately shares its physical spot with the 
 Held with **E + S** together (both home-row Ctrls, a combo). Only two keys do anything:
 
 Thumbs: — · — · **Muhenkan** (IME off, Latin) — **Henkan** (IME on, Japanese) · — · —
+
+Left for Latin and right for Japanese, like the 英数 / かな keys either side of a Mac JIS space bar (on the base layer these are Backspace and Space).
 
 Both are bound in Mozc. They're separate on/off keys rather than a toggle, so you always know which state you'll land in. Every other key is unused, so a stray press does nothing, and the Ctrls themselves aren't sent. The left screen shows "IME" while the layer is held.
 
