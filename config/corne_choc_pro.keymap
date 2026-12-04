@@ -23,6 +23,7 @@
 #define NAVIGATION 3
 #define FUNCTION   4
 #define ACCENT     5
+#define IME        6
 
 / {
     chosen { zmk,physical-layout = &default_layout; };
@@ -69,8 +70,9 @@ ZMK_BEHAVIOR(uc_mm, macro_two_param,
 // straight away, with no hold decision: no accidental mods while typing fast. A
 // shortcut started mid-word needs a short pause first.
 // Not the Shift ones (hmls/hmrs, hm_star, hm_upsilon/hm_tau, acc_hm_u): a capital is
-// typed mid-flow, right after Space or Backspace (a layer-tap, whose tap is only sent
-// on release, so even later), and the pause turned Shift+letter into "u" + letter.
+// typed mid-flow, right after Space or Backspace (Backspace was then a layer-tap,
+// whose tap is only sent on release, so even later), and the pause turned
+// Shift+letter into "u" + letter.
 // Balanced flavor + opposite-hand hold-trigger-key-positions guard them instead.
 #define HRM_PRIOR_IDLE 150
 ZMK_BEHAVIOR(mmod, macro_one_param,
@@ -607,6 +609,18 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
     hold-trigger-on-release;
 )
 
+// Hold SYMBOL (Tab) and NAVIGATION (Enter) together for FUNCTION. Each layer's
+// binding for the other's thumb is &trans, so the second layer-tap still works.
+/ {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        function_tri_layer {
+            if-layers = <SYMBOL NAVIGATION>;
+            then-layer = <FUNCTION>;
+        };
+    };
+};
+
 // Hold both home-row shift mods (U left / T right) together to toggle caps word.
 // Short timeout + a prior-idle requirement keep it from misfiring during normal typing.
 / {
@@ -636,6 +650,17 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             bindings = <&kp LGUI>;
             layers = <DEFAULT>;
         };
+        // Both home-row Ctrls (E left / S right) held together: the IME layer, whose
+        // only keys are the Japanese IME switches on the inner thumbs (Space: IME
+        // off, Backspace: IME on). Held, so there's time to pick one; the Ctrls
+        // themselves aren't sent. Released early, nothing happens.
+        combo_ime {
+            timeout-ms = <50>;
+            require-prior-idle-ms = <150>;
+            key-positions = <17 24>;
+            bindings = <&mo IME>;
+            layers = <DEFAULT>;
+        };
     };
 };
 
@@ -652,13 +677,15 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             // |  ù   |  à  |  J  | Oœ  |  é  |  B  |  none |  none |  F  |  D  |  L   | '`" |  Q  |  X  |
             // | /\|  | Aæ  |  I  |  E  |  U  |  ,; |  none |  none |  P  |  T  |  S   |  R  |  N  |  ?! |
             // | -_~  |  K  |  Y  |  è  |  .: |  W  |               |  G  |  C  |  M   |  H  |  V  |  Z  |
-            //                    | ESC | TAB |SPACE|               |BACKS|ENTER|→ACCENT|
+            //               |ESC→GRK|TAB→SYM|SPACE|               |BSPC|ENT→NAV|DEL→ACC|
+            //
+            // TAB→SYM + ENT→NAV held together: FUNCTION (conditional layer).
 
             bindings = <
             &uc UC_FR_U_GRAVE &uc UC_FR_A_GRAVE &kp J       &o_oe             &uc UC_FR_E_ACUTE &kp B      &none &none &kp F           &kp D              &kp L          &QUOT_OPT   &kp Q            &kp X
             &SLSH_OPT         &hm_a LGUI 0      &hmlm LALT I &hml LCTRL E      &hmls LSHFT U      &COMMA_OPT &none &none &kp P           &hmrs RSHFT T       &hmr RCTRL S   &hmrm LALT R &hmrm RGUI N       &QMARK_OPT
             &DASH_OPT         &kp K             &kp Y       &uc UC_FR_E_GRAVE &DOT_OPT          &kp W                  &kp G           &c_ced             &kp M          &kp H       &kp V            &kp Z
-                                                            &lt FUNCTION ESC  &lt GREEK TAB     &kp SPACE              &lt SYMBOL BSPC &lt NAVIGATION RET &lt ACCENT DEL
+                                                            &lt GREEK ESC     &lt SYMBOL TAB &kp SPACE              &kp BSPC        &lt NAVIGATION RET &lt ACCENT DEL
             >;
         };
 
@@ -669,7 +696,10 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             // |  n  |  %  |  &  |  $€   |  ^   |  [   |  none |  none |  ]  |  7  |  8  |  9  |  #  |  n  |
             // | /\| |  √  | +±  | =≠≈   | *×†  |  (   |  none |  none |  )  |  4  |  5  |  6  | 0°  |  n  |
             // |  n  |  @  | <⟨« | -_~   | >⟩»  |  {   |               |  }  |  1  |  2  |  3  |  .  |  ,  |
-            //                   | ESC   | TAB  |SPACE |               | --- |ENTER| DEL |
+            //                   | ESC   | ---  |SPACE |               |BSPC |→NAV | DEL |
+            //
+            // ENTER position is &trans: the base layer's Enter/NAVIGATION layer-tap, so
+            // holding it too opens FUNCTION.
             //
             // ^ (exponent/caret) swapped onto the $ key's old spot -- same physical
             // position as the Accent layer's circumflex, on the "e acute" key.
@@ -678,7 +708,7 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             &none     &kp PRCNT          &kp AMPS  &DLLR_OPT  &kp CARET &kp LBKT  &none &none &kp RBKT &kp N7        &kp N8        &kp N9       &kp HASH &none
             &SLSH_OPT &hm_sqrt LGUI 0 &hm_plus LALT 0 &hm_equal LCTRL 0 &hm_star LSHFT 0 &kp LPAR  &none &none &kp RPAR &hmrs RSHFT N4 &hmr RCTRL N5 &hmrm LALT N6 &hm_zero RGUI 0 &none
             &none     &kp AT             &LT_OPT   &DASH_OPT  &GT_OPT   &kp LBRC              &kp RBRC &kp N1        &kp N2        &kp N3       &kp DOT  &kp COMMA
-                                                   &kp ESC    &kp TAB   &kp SPACE             &none    &kp RET       &kp DEL
+                                                   &kp ESC    &none     &kp SPACE             &kp BSPC &trans        &kp DEL
             >;
         };
 
@@ -689,13 +719,13 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             // |  n  |  n  |  n  |omikr|theta| beta|  none |  none | phi |delta|lambd|  n |  n  |  xi |
             // |  n  |alpha|iota |epsil|upsil|  n  |  none |  none | pi  | tau |sigma|rho |  nu |  n  |
             // | psi |kappa|  n  |  n  |  n  |omega|               |gamma| chi | mu  |eta |  n  |zeta |
-            //                   | ESC | --- |SPACE|               |BSPC |ENTER| DEL |
+            //                   | --- | TAB |SPACE|               |BSPC |ENTER| DEL |
 
             bindings = <
             &none         &none           &none           &uc UC_EL_OMIKRON &theta_var          &uc UC_EL_BETA  &none &none &phi_var        &uc UC_EL_DELTA &uc UC_EL_LAMBDA &none          &none        &uc UC_EL_XI
             &none         &uc UC_EL_ALPHA &hm_iota LALT 0 &epsilon_var      &hm_upsilon LSHFT 0 &none           &none &none &pi_var         &hm_tau RSHFT 0 &sigma_var       &hm_rho RALT 0 &uc UC_EL_NU &none
             &uc UC_EL_PSI &kappa_var      &none           &none             &none               &uc UC_EL_OMEGA             &uc UC_EL_GAMMA &uc UC_EL_CHI   &uc UC_EL_MU     &uc UC_EL_ETA  &none        &uc UC_EL_ZETA
-                                                          &kp ESC           &none               &kp SPACE                   &kp BSPC        &kp RET         &kp DEL
+                                                          &none             &kp TAB             &kp SPACE                   &kp BSPC        &kp RET         &kp DEL
             >;
         };
 
@@ -704,15 +734,15 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
 
             // --------------------------------------------------------------------------------
             // |  n  |  n  |snd -|snd x|snd +|paste|  none |  none |  n   |PgDn |  ^  |PgUp |  n  |  n  |
-            // |  n  |SUPER|muhen|kana |henkn| cut |  none |  none | home |  <  | dwn |  >  | end |  n  |
-            //       |     |⌥ALT |^CTRL|⇧SHFT|   <- hold
+            // |  n  |SUPER| ALT |CTRL |SHIFT| cut |  none |  none | home |  <  | dwn |  >  | end |  n  |
             // |  n  |  n  |prev | ||> |next | copy|               |  n   |undo |  n  |redo |  n  |  n  |
-            //                    | ESC | TAB |SPCE|               |BSPC | --- | DEL |
+            //                    | ESC |→SYM |SPCE|               |BSPC | --- | DEL |
             //
-            // I/E/U are home-row mods like on the base layer: hold for Alt/Ctrl/Shift,
-            // tap for the Japanese IME keys -- Muhenkan (IME off), Katakana/Hiragana,
-            // Henkan (IME on). Plain-held mods stay usable with the right-hand arrows
-            // since those are in hml's hold-trigger-key-positions.
+            // Gui/Alt/Ctrl/Shift are plain modifier keys, for use with the right-hand
+            // arrows. Alt is masked like the home-row Alts (&mmod: alone, it does
+            // nothing); Super is a bare &kp LGUI on purpose. The TAB position is
+            // &trans: the base layer's Tab/SYMBOL layer-tap, so holding it too opens
+            // FUNCTION. (The Japanese IME keys that were tapped here are now combos.)
             //
             // undo/redo/cut/copy/paste are sent as literal keyboard shortcuts
             // (Ctrl+Z/Y/X/C/V) rather than HID consumer "AC_*" codes, since most
@@ -722,9 +752,9 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
 
             bindings = <
             &none &none    &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &kp LC(V) &none &none &none    &kp PG_DN &kp UP   &kp PG_UP &none   &none
-            &none &kp LGUI &hmlm LALT INT_MUHENKAN &hml LCTRL INT_KATAKANAHIRAGANA &hmls LSHFT INT_HENKAN &kp LC(X) &none &none &kp HOME &kp LEFT  &kp DOWN &kp RIGHT &kp END &none
+            &none &kp LGUI &mmod LALT   &kp LCTRL  &kp LSHFT    &kp LC(X) &none &none &kp HOME &kp LEFT  &kp DOWN &kp RIGHT &kp END &none
             &none &none    &kp C_PREV   &kp C_PP   &kp C_NEXT   &kp LC(C)             &none    &kp LC(Z) &none    &kp LC(Y) &none   &none
-                                        &kp ESC    &kp TAB      &kp SPACE             &kp BSPC &none     &kp DEL
+                                        &kp ESC    &trans       &kp SPACE             &kp BSPC &none     &kp DEL
             >;
         };
 
@@ -735,7 +765,10 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             // |BTCLR|BT  5|BT  4|BT  3|BT  2|BT  1|  none |  none |  n  | F7 | F8 | F9 | F12|  n |
             // |  n  |SUPER| ALT |CTRL |SHIFT|  n  |  none |  none |  n  | F4 | F5 | F6 | F11|  n |
             // | RGB |BRI- |BRI+ |WHITE|PURPL|  n  |               |  n  | F1 | F2 | F3 | F10|  n |
-            //                   | --- | TAB |SPACE|               |BSPCE|ENTER| DEL|
+            //                   | ESC | --- |SPACE|               |BSPCE| --- | DEL|
+            //
+            // Reached by holding SYMBOL (Tab) and NAVIGATION (Enter) together
+            // (conditional layer, see conditional_layers).
             //
             // F1-F9 sit exactly on the symbol layer's 1-9 (index/middle/ring fingers),
             // F10-F12 on the pinky column next to them.
@@ -749,7 +782,7 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             &bt BT_CLR      &bt BT_SEL 4 &bt BT_SEL 3 &bt BT_SEL 2 &bt BT_SEL 1 &bt BT_SEL 0 &none &none &none    &kp F7  &kp F8 &kp F9 &kp F12 &none
             &none           &kp LGUI     &kp LALT     &kp LCTRL    &kp LSHFT    &none        &none &none &none    &kp F4  &kp F5 &kp F6 &kp F11 &none
             &rgb_ug RGB_TOG &rgb_ug RGB_BRD &rgb_ug RGB_BRI &rgb_ug RGB_COLOR_HSB(0,0,100) &rgb_ug RGB_COLOR_HSB(270,100,100) &none &none    &kp F1  &kp F2 &kp F3 &kp F10 &none
-                                                      &none        &kp TAB      &kp SPACE                &kp BSPC &kp RET &kp DEL
+                                                      &kp ESC      &none        &kp SPACE                &kp BSPC &none   &kp DEL
             >;
         };
 
@@ -792,6 +825,26 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             &none             &a_hat            &acc_hm_i LALT 0    &e_hat  &acc_hm_u LSHFT 0     &uc UC_COMB_ACUTE &none &none &none               &kp RSHFT           &uc UC_S_CIRCUMFLEX &kp RALT          &none &none
             &acc_macron_tilde &none             &y_hat              &none   &acc_dot_diaeresis    &w_hat                        &uc UC_G_CIRCUMFLEX &acc_cedilla_c_hat   &none               &h_hat            &none &uc UC_Z_CIRCUMFLEX
                                                                     &kp ESC &kp TAB               &kp SPACE                     &kp BSPC            &kp RET             &none
+            >;
+        };
+
+        ime_layer {
+            display-name = "IME";
+
+            // Held from the default layer through combo_ime (both home-row Ctrls, E+S).
+            // Muhenkan / Henkan are bound in Mozc to IME off / on. Everything else is
+            // &none, so a stray key does nothing.
+            // --------------------------------------------------------------------------------
+            // |  n  |  n  |  n  |  n  |  n  |  n  |  none |  none |  n  |  n  |  n  |  n  |  n  |  n  |
+            // |  n  |  n  |  n  | --- |  n  |  n  |  none |  none |  n  |  n  | --- |  n  |  n  |  n  |
+            // |  n  |  n  |  n  |  n  |  n  |  n  |               |  n  |  n  |  n  |  n  |  n  |  n  |
+            //                    |  n  |  n  |IMEoff|              |IMEon|  n  |  n  |
+
+            bindings = <
+            &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+            &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+            &none &none &none &none &none &none             &none &none &none &none &none &none
+                              &none &none &kp INT_MUHENKAN  &kp INT_HENKAN &none &none
             >;
         };
 

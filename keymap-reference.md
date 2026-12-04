@@ -1,6 +1,6 @@
 # antiCorne keymap reference
 
-Corne Choc Pro, 6 layers. Generated from `config/corne_choc_pro.keymap`.
+Corne Choc Pro, 7 layers. Generated from `config/corne_choc_pro.keymap`.
 
 ## Notation
 
@@ -8,24 +8,28 @@ Corne Choc Pro, 6 layers. Generated from `config/corne_choc_pro.keymap`.
 - `⌥ x` = **hold Alt** (from another key) **then tap this key** → `x`
 - `⇧ x` = **Shift** + tap → `x`
 - `⌘`/`⌥`/`⌃`/`⇧` under a bold letter = **hold this key** for that modifier (Gui/Alt/Ctrl/Shift), tap for the letter
-- `Esc→FUNC` = **hold this key** to switch to the FUNC layer, tap for Esc
+- `Tab→SYM` = **hold this key** to switch to the SYMBOL layer, tap for Tab
 - `—` = unused (`&none`)
 - the empty gap in the middle of each row is the physical split between the two halves
 
 ## Layer access (held from the default layer)
 
+Space and Backspace carry no layer.
+
 | Key | Layer |
 |---|---|
-| `Esc` (left thumb) | FUNCTION |
-| `Tab` (left thumb) | GREEK |
-| `Bspc` (right thumb) | SYMBOL |
-| `Enter` (right thumb) | NAVIGATION |
-| `Del` (right thumb) | ACCENT *(see Layer 5)* |
+| `Esc` (left thumb, outer) | GREEK |
+| `Tab` (left thumb, middle) | SYMBOL |
+| `Enter` (right thumb, middle) | NAVIGATION |
+| `Del` (right thumb, outer) | ACCENT *(see Layer 5)* |
+| `Tab` + `Enter` held together | FUNCTION |
+
 
 **Combos** (all default layer only, triggered by pressing both keys within a short window, and only after a brief pause in typing so fast rolls don't fire them):
 - **U** (left) + **T** (right) → toggles **Caps Word** (auto-releases at the next word break).
 - **I** (left) + **R** (right) → a bare **Alt** (the home-row Alts only act combined with another key).
 - **A** (left) + **N** (right) → a bare **Super** (same for the home-row Guis).
+- **E** + **S** (both home-row Ctrls), **held** → the **IME** layer (see Layer 6): then tap **Space** for Japanese IME **off** or **Bspc** for IME **on**, in your own time.
 
 ---
 
@@ -37,7 +41,7 @@ Corne Choc Pro, 6 layers. Generated from `config/corne_choc_pro.keymap`.
 | **/**<br>⌥`&#124;` ⇧`\` | **A**<br>⌘ · ⌥`æ` | **I**<br>⌥ | **E**<br>⌃ | **U**<br>⇧ | **,**<br>⇧`;` | | | **P** | **T**<br>⇧ | **S**<br>⌃ | **R**<br>⌥ | **N**<br>⌘ | **?**<br>⇧`!` |
 | **-**<br>⌥`~` ⇧`_` | **K** | **Y** | **è** | **.**<br>⇧`:` | **W** | | | **G** | **ç**<br>(⌥`C`) | **M** | **H** | **V** | **Z** |
 
-Thumbs: **Esc**→FUNC · **Tab**→GREEK · **Space** — **Bspc**→SYMBOL · **Enter**→NAV · **Del**→ACCENT
+Thumbs: **Esc**→GREEK · **Tab**→SYMBOL · **Space** — **Bspc** · **Enter**→NAV · **Del**→ACCENT (Tab + Enter held → FUNCTION)
 
 `A`/`I`/`E`/`U` (left) and `T`/`S`/`R`/`N` (right) are home-row mods, mirrored on both hands (Gui/Alt/Ctrl/Shift from pinky to index): hold for the modifier shown, tap for the letter. The Gui and Alt ones (`A`/`I`/`R`/`N`, and the same keys on the other layers) only ever act combined with another key: held alone and released, they do nothing, and the OS never sees a lone Super/Alt (no overview or menu bar by accident). For a bare Alt or Super, use the combos above. The Gui/Alt/Ctrl home-row mods are plain letters when pressed within 150 ms of another key, so fast typing never triggers them; pause briefly before starting a shortcut mid-word. Shift (`U`/`T`) is exempt, so a capital works right after Space or Backspace. Mods work across hands only, so for `⌥ A`/`⌥ O` (æ/œ) hold the right-hand Alt (`R`).
 
@@ -51,7 +55,7 @@ Thumbs: **Esc**→FUNC · **Tab**→GREEK · **Space** — **Bspc**→SYMBOL · 
 | **/**<br>⌥`&#124;` ⇧`\` | **√**<br>⌘ | **+**<br>⌥ · ⇧`±` | **=**<br>⌃ · ⌥`≈` ⇧`≠` | **\***<br>⇧ · ⌥`×` ⇧`†` | **(** | | | **)** | **4**<br>⇧ | **5**<br>⌃ | **6**<br>⌥ | **0**<br>⌘ · ⌥`°` | — |
 | — | **@** | **<**<br>⌥`⟨` ⇧`«` | **-**<br>⌥`~` ⇧`_` | **>**<br>⌥`⟩` ⇧`»` | **{** | | | **}** | **1** | **2** | **3** | **.** | **,** |
 
-Thumbs: **Esc** · **Tab** · **Space** — — · **Enter** · **Del**
+Thumbs: **Esc** · — · **Space** — **Bspc** · **Enter**→NAV (held too → FUNCTION) · **Del**
 
 `√`/`+`/`=`/`*` (left) and `4`/`5`/`6`/`0` (right) are home-row mods, same as `A`/`I`/`E`/`U` and `T`/`S`/`R`/`N` on the default layer. For `⌥ $` (€) hold Alt on `6`, for `⌥ 0` (°) hold Alt on `+`. `^` sits on the `é` key's physical position — deliberately, to match the Accent layer's circumflex key at the same spot (see Layer 5).
 
@@ -65,7 +69,7 @@ Thumbs: **Esc** · **Tab** · **Space** — — · **Enter** · **Del**
 | — | **α** alpha | **ι** iota<br>⌥ | **ε**<br>⌥`ϵ` | **υ** upsilon<br>⇧ | — | | | **π**<br>⌥`ϖ` | **τ** tau<br>⇧ | **σ**<br>⌥`ς` | **ρ**<br>⌥`ϱ`<br>(⌥ hold) | **ν** nu | — |
 | **ψ** psi | **κ**<br>⌥`ϰ` | — | — | — | **ω** omega | | | **γ** gamma | **χ** chi | **μ** mu | **η** eta | — | **ζ** zeta |
 
-Thumbs: **Esc** · — · **Space** — **Bspc** · **Enter** · **Del**
+Thumbs: — · **Tab** · **Space** — **Bspc** · **Enter** · **Del**
 
 `I` and `R` are Alt home-row mods here (mirroring the default layer's Alt placement), so you can hold one and tap θ/φ/ε/κ/π/ρ/σ on the other hand for their variant forms (vartheta/varphi/varepsilon/varkappa/varpi/varrho/varsigma). `U`/`T` still hold Shift, same physical keys as the default layer.
 
@@ -76,12 +80,12 @@ Thumbs: **Esc** · — · **Space** — **Bspc** · **Enter** · **Del**
 | | | | | | | | | | | | | | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | — | — | **Vol−** | **Mute** | **Vol+** | **Paste**<br>(⌃V) | | | — | **PgDn** | **↑** | **PgUp** | — | — |
-| — | **Gui** | **Muhenkan**<br>⌥ | **Kana**<br>⌃ | **Henkan**<br>⇧ | **Cut**<br>(⌃X) | | | **Home** | **←** | **↓** | **→** | **End** | — |
+| — | **Gui** | **Alt** | **Ctrl** | **Shift** | **Cut**<br>(⌃X) | | | **Home** | **←** | **↓** | **→** | **End** | — |
 | — | — | **⏮** prev track | **⏯** play/pause | **⏭** next track | **Copy**<br>(⌃C) | | | — | **Undo**<br>(⌃Z) | — | **Redo**<br>(⌃Y) | — | — |
 
-Thumbs: **Esc** · **Tab** · **Space** — **Bspc** · — · **Del**
+Thumbs: **Esc** · **Tab**→SYMBOL (held too → FUNCTION) · **Space** — **Bspc** · — · **Del**
 
-`I`/`E`/`U` are home-row mods like on the default layer (hold for Alt/Ctrl/Shift, e.g. with the arrows), and tap for the Japanese IME keys: **Muhenkan** turns the IME off, **Henkan** turns it on, **Kana** is Katakana/Hiragana (bound in Mozc). They're separate on/off keys rather than a toggle, so you always know which state you'll land in. `A` is a plain Gui key (usable alone).
+Gui/Alt/Ctrl/Shift are plain modifier keys, to hold with the arrows (one-handed navigation: left hand on the mods, right thumb on Enter). Alt is masked like the home-row Alts (alone, it does nothing); Gui is a bare Super, usable alone. The Japanese IME keys are combos now (see Layer access).
 
 Undo/redo/cut/copy/paste are literal `Ctrl+Z/Y/X/C/V` shortcuts, not HID consumer codes — Linux and most apps don't listen for the consumer "AC_*" versions. Media transport keys (volume, mute, play/pause, track skip) stay as real consumer codes since those work everywhere.
 
@@ -95,7 +99,9 @@ Undo/redo/cut/copy/paste are literal `Ctrl+Z/Y/X/C/V` shortcuts, not HID consume
 | — | **Gui** | **Alt** | **Ctrl** | **Shift** | — | | | — | **F4** | **F5** | **F6** | **F11** | — |
 | **RGB toggle** | **RGB dimmer** | **RGB brighter** | **RGB white** | **RGB purple** | — | | | — | **F1** | **F2** | **F3** | **F10** | — |
 
-Thumbs: — · **Tab** · **Space** — **Bspc** · **Enter** · **Del**
+Thumbs: **Esc** · — · **Space** — **Bspc** · — · **Del**
+
+Reached by holding **Tab** (SYMBOL) and **Enter** (NAVIGATION) together.
 
 `BT 1`–`BT 5` select Bluetooth profile 1–5 (`BT_SEL 0`–`4` in code — profile numbers are 1-indexed here, 0-indexed in source). F-keys are arranged like a numpad (F1-F9 as a 3×3 grid bottom-to-top), on exactly the same keys as the 1-9 of the Symbol layer (index, middle and ring fingers); F10-F12 fill the pinky column next to them, and the outer column is empty. RGB toggle turns the underglow on/off, dimmer/brighter step its brightness (10 steps, up to the 40% cap), RGB white/purple set its color at full brightness. The keyboard remembers the last color/state across reboots (it overrides the build's default, white).
 
@@ -129,6 +135,16 @@ Shift and Alt sit at the same spots as on the default layer: `U`/`I` are home-ro
 
 The `é`-position circumflex key deliberately shares its physical spot with the Symbol layer's `^` (see Layer 1 note) — same finger, same meaning, different layer. `?` (where circumflex used to live) is now free (`&none`).
 
+
+---
+
+## Layer 6 — IME
+
+Held with **E + S** together (both home-row Ctrls, a combo). Only two keys do anything:
+
+Thumbs: — · — · **Muhenkan** (IME off, Latin) — **Henkan** (IME on, Japanese) · — · —
+
+Both are bound in Mozc. They're separate on/off keys rather than a toggle, so you always know which state you'll land in. Every other key is unused, so a stray press does nothing, and the Ctrls themselves aren't sent. The left screen shows "IME" while the layer is held.
 
 ---
 
