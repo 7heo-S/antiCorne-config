@@ -652,7 +652,7 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
         };
         // Both home-row Ctrls (E left / S right) held together: the IME layer, whose
         // only keys are the Japanese IME switches on the inner thumbs (left: IME
-        // off, right: IME on) plus Katakana/Hiragana on the left middle thumb. Held, so there's time to pick one; the Ctrls
+        // off, right: IME on) plus Katakana/Hiragana on the right middle thumb. Held, so there's time to pick one; the Ctrls
         // themselves aren't sent. Released early, nothing happens.
         combo_ime {
             timeout-ms = <50>;
@@ -834,20 +834,20 @@ ZMK_BEHAVIOR(hmrs, hold_tap,
             // Held from the default layer through combo_ime (both home-row Ctrls, E+S).
             // Muhenkan / Henkan are bound in Mozc to IME off / on: left inner thumb
             // (Backspace on the base layer) = Latin, right inner (Space) = Japanese,
-            // like the keys either side of a Mac JIS space bar. Left middle thumb:
-            // Katakana/Hiragana. Everything else is
+            // like the keys either side of a Mac JIS space bar. Right middle thumb:
+            // Katakana/Hiragana, next to IME on. Everything else is
             // &none, so a stray key does nothing.
             // --------------------------------------------------------------------------------
             // |  n  |  n  |  n  |  n  |  n  |  n  |  none |  none |  n  |  n  |  n  |  n  |  n  |  n  |
             // |  n  |  n  |  n  | --- |  n  |  n  |  none |  none |  n  |  n  | --- |  n  |  n  |  n  |
             // |  n  |  n  |  n  |  n  |  n  |  n  |               |  n  |  n  |  n  |  n  |  n  |  n  |
-            //                    |  n  |KANA |IMEoff|              |IMEon|  n  |  n  |
+            //                    |  n  |  n  |IMEoff|              |IMEon|KANA |  n  |
 
             bindings = <
             &none &none &none &none &none &none &none &none &none &none &none &none &none &none
             &none &none &none &none &none &none &none &none &none &none &none &none &none &none
             &none &none &none &none &none &none             &none &none &none &none &none &none
-                              &none &kp INT_KATAKANAHIRAGANA &kp INT_MUHENKAN  &kp INT_HENKAN &none &none
+                              &none &none &kp INT_MUHENKAN  &kp INT_HENKAN &kp INT_KATAKANAHIRAGANA &none
             >;
         };
 
